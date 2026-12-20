@@ -1,0 +1,83 @@
+agf: did a check that runs before an agent's shell command change what the agent did?
+one developer's coding-agent usage; weekly failure rates per command family; ISO weeks 2026-W38 to 2026-W48 fixed,
+then 2026-W49 to 2026-W51 as a confirmation. Observational; read the limits in the README.
+
+== 1. one family, week by week (pytest, all sessions) ==============================================
+pytest (every agent session), failures / commands, Wilson 95%
+2026-W38     39/213      18.3%     [13.7, 24.0] ###########################  partial
+2026-W39    914/4960     18.4%     [17.4, 19.5] ############################
+2026-W40    809/6479     12.5%     [11.7, 13.3] ##################            <- check-bare-interpreter added
+2026-W41    653/5478     11.9%     [11.1, 12.8] ##################            <- check-bare-interpreter changed; check-pytest-interpreter changed
+2026-W42    428/3459     12.4%     [11.3, 13.5] ##################          
+2026-W43    269/2601     10.3%      [9.2, 11.6] ###############             
+2026-W44    119/2298      5.2%       [4.3, 6.2] #######                       <- check-pytest-live-credentials added
+2026-W45     42/1210      3.5%       [2.6, 4.7] #####                       
+2026-W46     36/1096      3.3%       [2.4, 4.5] ####                        
+2026-W47     81/2022      4.0%       [3.2, 5.0] ######                        <- check-pytest-interpreter changed
+2026-W48     50/1293      3.9%       [2.9, 5.1] #####                       
+2026-W49     50/1283      3.9%       [3.0, 5.1] #####                        (confirmation)
+2026-W50    210/2012     10.4%      [9.2, 11.8] ###############              (confirmation)  <- check-pytest-interpreter changed
+2026-W51    143/1090     13.1%     [11.2, 15.3] ###################          (confirmation) partial
+
+== 2. steps at dated guard changes (all sessions) ==================================================
+  failure rate before -> after, step in percentage points [95% interval], where the real week ranks among every cutover
+  check-git-stash                git stash (any form)   2026-W39  not testable: too little data before the change: the window leaves fewer than 2 weeks on that side
+  check-bare-interpreter         pytest                 2026-W40   18.4% ->   8.6%  step   -9.8 [-10.9, -8.7]  placebo rank 1 of 7
+  check-bare-interpreter         pytest                 2026-W41   15.1% ->   7.3%  step   -7.8 [-8.6, -7.0]  placebo rank 7 of 7  (fall began before the change)
+  check-pytest-interpreter       pytest                 2026-W41   15.1% ->   7.3%  step   -7.8 [-8.6, -7.0]  placebo rank 7 of 7  (fall began before the change)
+  check-terminal-server-kill     tmux                   2026-W42   11.1% ->   3.7%  step   -7.4 [-24.6, +8.9]  no placebo (pooled)
+  check-working-folder           file-not-found share of errors 2026-W42    9.0% ->   9.4%  step   +0.4 [-0.2, +0.9]  placebo rank 18 of 19
+  check-git-stash                git stash (any form)   2026-W44   64.4% ->  22.7%  step  -41.7 [-56.9, -18.9]  no placebo (pooled)
+  check-pytest-live-credentials  pytest                 2026-W44   13.4% ->   3.7%  step   -9.7 [-10.3, -9.0]  placebo rank 2 of 7  (fall began before the change)
+  check-pytest-interpreter       pytest                 2026-W47  not testable: too little data after the change: the window leaves fewer than 2 weeks on that side
+  check-working-folder           file-not-found share of errors 2026-W48  not testable: too little data after the change: the window leaves fewer than 2 weeks on that side
+
+== 3. the placebo for the pytest step ==============================================================
+check-pytest-interpreter / pytest / change 2026-W41: real week ranks 7 of 7
+
+| cutover week | after - before (points) | rank (1 = largest fall) |  |
+|---|---|---|---|
+| 2026-W40 | -9.8 | 1 |  |
+| 2026-W41 | -7.8 | 7 | real change week |
+| 2026-W42 | -8.4 | 5 |  |
+| 2026-W43 | -9.7 | 3 |  |
+| 2026-W44 | -9.7 | 2 |  |
+| 2026-W45 | -8.9 | 4 |  |
+| 2026-W46 | -8.3 | 6 |  |
+
+
+== 4. series with no guard change in the fixed window (all sessions) ===============================
+  python -c                      5.3%  weekly range 3.1% to 8.6%  largest step -1.7 at 2026-W46
+  python from stdin              3.7%  weekly range 1.8% to 8.2%  largest step -4.8 at 2026-W40
+  pkill / pgrep                 52.2%  weekly range 16.7% to 73.0%  largest step -25.3 at 2026-W42
+  build tool (make)              1.3%  weekly range 1.0% to 2.2%  largest step -0.5 at 2026-W40
+  npm / npx / pnpm / yarn        1.8%  weekly range 1.1% to 3.7%  largest step +2.0 at 2026-W46
+  curl (partly guarded)          3.9%  weekly range 0.0% to 5.3%  largest step +0.9 at 2026-W46
+  psql                           4.7%  weekly range 3.3% to 7.0%  largest step -2.1 at 2026-W41
+  everything else                4.8%  weekly range 3.4% to 6.5%  largest step -2.4 at 2026-W42
+
+== 5. confirmation weeks ===========================================================================
+  not blind for pytest, git stash or the wrong-folder series; the rule is lenient (below the earlier before-rate)
+  check-bare-interpreter         pytest                   9.2% of 4385 commands: holds
+  check-bare-interpreter         pytest                   9.2% of 4385 commands: holds
+  check-pytest-interpreter       pytest                   9.2% of 4385 commands: holds
+  check-terminal-server-kill     tmux                     5.6% of 18 commands: does not hold
+  check-working-folder           file-not-found share of errors  11.0% of 9146 commands: does not hold
+  check-git-stash                git stash (any form)    16.7% of 18 commands: holds
+  check-pytest-live-credentials  pytest                   9.2% of 4385 commands: holds
+  -                              python -c                4.8% of 1981 commands: stays within range
+  -                              python from stdin        4.1% of 4715 commands: stays within range
+  -                              pkill / pgrep           47.0% of 232 commands: stays within range
+  -                              build tool (make)        1.0% of 17196 commands: outside range
+  -                              npm / npx / pnpm / yarn   2.8% of 4299 commands: stays within range
+  -                              curl (partly guarded)    4.5% of 1019 commands: stays within range
+  -                              psql                     3.6% of 7656 commands: stays within range
+  -                              everything else          3.9% of 95390 commands: stays within range
+
+== 6. cross-check: most of the 2026-W50 pytest rise; part of W51 is unexplained (second record, per call) ===
+  a guard's own block counts as a failure; this separates one host-wide limit from the rest
+  2026-W47    153 calls  rate   6.5%  without the concurrency-limit blocks   5.9%
+  2026-W48   1826 calls  rate   4.4%  without the concurrency-limit blocks   1.7%
+  2026-W49   1504 calls  rate   3.7%  without the concurrency-limit blocks   1.5%
+  2026-W50   2214 calls  rate  10.4%  without the concurrency-limit blocks   1.9%
+  2026-W51   1882 calls  rate  14.9%  without the concurrency-limit blocks   5.3%

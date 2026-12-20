@@ -1,0 +1,9 @@
+item,count
+data_through_day,2026-12-18
+cells_hidden_to_protect_a_neighbour,10
+commands_kept,912387
+excluded_duplicate_tool_use_id,22
+excluded_heartbeat_synthetic_or_probe,2
+excluded_operator_typed,430370
+rows_in_window,1342781
+signal_exits_total,629

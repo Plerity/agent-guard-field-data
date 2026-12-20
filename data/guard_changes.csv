@@ -1,0 +1,14 @@
+guard_id,week,kind,changed_lines
+check-git-stash,2026-W39,changed,5
+check-bare-interpreter,2026-W40,added,351
+check-bare-interpreter,2026-W41,changed,342
+check-pytest-interpreter,2026-W41,changed,14
+check-terminal-server-kill,2026-W42,added,593
+check-working-folder,2026-W42,added,115
+check-git-stash,2026-W44,changed,6
+check-pytest-live-credentials,2026-W44,added,334
+check-pytest-interpreter,2026-W47,changed,29
+check-working-folder,2026-W48,changed,49
+check-pytest-interpreter,2026-W50,changed,11
+check-git-stash,2026-W51,changed,12
+check-inline-python,2026-W51,changed,16

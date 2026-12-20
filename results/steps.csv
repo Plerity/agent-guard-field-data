@@ -1,0 +1,19 @@
+guard_id,family,scope,change_week,kind,status,before_weeks,before_failures,before_commands,before_rate_pct,after_weeks,after_failures,after_commands,after_rate_pct,step_pts,step_low_pts,step_high_pts,naive_z,placebo_rank,placebo_cutovers,largest_fall_week,largest_fall_pts,fall_began_before_change,basis,reason
+check-git-stash,git_stash,all,2026-W39,changed,not_testable,,,,,,,,,,,,,,,,,,,too little data before the change: the window leaves fewer than 2 weeks on that side
+check-git-stash,git_stash,opus_5_5,2026-W39,changed,not_testable,,,,,,,,,,,,,,,,,,,too little data before the change: the window leaves fewer than 2 weeks on that side
+check-bare-interpreter,pytest,all,2026-W40,added,tested,2,953,5173,18.4,8,1678,19457,8.6,-9.8,-10.9,-8.7,-20.3,1,7,2026-W40,-9.8,no,weekly,
+check-bare-interpreter,pytest,opus_5_5,2026-W40,added,tested,2,371,1648,22.5,8,753,7902,9.5,-13.0,-15.2,-10.9,-14.9,,,,,no,pooled,
+check-bare-interpreter,pytest,all,2026-W41,changed,tested,3,1762,11652,15.1,7,1025,13979,7.3,-7.8,-8.6,-7.0,-19.9,7,7,2026-W40,-9.8,yes,weekly,
+check-bare-interpreter,pytest,opus_5_5,2026-W41,changed,tested,2,694,3959,17.5,7,515,6238,8.3,-9.3,-10.7,-7.9,-14.1,5,6,2026-W44,-10.8,no,weekly,
+check-pytest-interpreter,pytest,all,2026-W41,changed,tested,3,1762,11652,15.1,7,1025,13979,7.3,-7.8,-8.6,-7.0,-19.9,7,7,2026-W40,-9.8,yes,weekly,
+check-pytest-interpreter,pytest,opus_5_5,2026-W41,changed,tested,2,694,3959,17.5,7,515,6238,8.3,-9.3,-10.7,-7.9,-14.1,5,6,2026-W44,-10.8,no,weekly,
+check-terminal-server-kill,tmux,all,2026-W42,added,tested,4,3,27,11.1,6,1,27,3.7,-7.4,-24.6,+8.9,-1.0,,,,,no,pooled,
+check-terminal-server-kill,tmux,opus_5_5,2026-W42,added,tested,4,3,23,13.0,6,1,23,4.3,-8.7,-28.1,+10.0,-1.0,,,,,no,pooled,
+check-working-folder,wrong_folder,all,2026-W42,added,tested,16,4107,45425,9.0,6,1327,14122,9.4,+0.4,-0.2,+0.9,1.3,18,19,2026-W28,-2.3,yes,weekly,
+check-git-stash,git_stash,all,2026-W44,changed,tested,6,67,104,64.4,4,5,22,22.7,-41.7,-56.9,-18.9,-3.6,,,,,no,pooled,
+check-git-stash,git_stash,opus_5_5,2026-W44,changed,tested,6,2,26,7.7,4,5,17,29.4,+21.7,-1.3,+46.1,1.9,,,,,no,pooled,
+check-pytest-live-credentials,pytest,all,2026-W44,added,tested,6,3112,23190,13.4,4,209,5621,3.7,-9.7,-10.3,-9.0,-20.4,2,7,2026-W40,-9.8,yes,weekly,
+check-pytest-live-credentials,pytest,opus_5_5,2026-W44,added,tested,5,1288,8495,15.2,4,94,2161,4.3,-10.8,-11.9,-9.6,-13.4,1,6,2026-W44,-10.8,no,weekly,
+check-pytest-interpreter,pytest,all,2026-W47,changed,not_testable,,,,,,,,,,,,,,,,,,,too little data after the change: the window leaves fewer than 2 weeks on that side
+check-pytest-interpreter,pytest,opus_5_5,2026-W47,changed,not_testable,,,,,,,,,,,,,,,,,,,too little data after the change: the window leaves fewer than 2 weeks on that side
+check-working-folder,wrong_folder,all,2026-W48,changed,not_testable,,,,,,,,,,,,,,,,,,,too little data after the change: the window leaves fewer than 2 weeks on that side

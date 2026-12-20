@@ -1,0 +1,8 @@
+include CHANGELOG.md
+include DATA.md
+include KNOWN_ISSUES.md
+include SECURITY.md
+include config/analysis.json
+recursive-include data *.csv
+recursive-include results *
+recursive-include tests *.py

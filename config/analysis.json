@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "window": {
+    "first_week": "2026-W38",
+    "fixed_through_week": "2026-W48",
+    "confirmation_weeks": [
+      "2026-W49",
+      "2026-W50",
+      "2026-W51"
+    ],
+    "partial_weeks": {
+      "2026-W38": "per-command data begins on the Saturday of this week",
+      "2026-W51": "data ends on the Friday of this week"
+    },
+    "errors_first_week": "2026-W26"
+  },
+  "min_cell": 10,
+  "min_side_weeks": 2,
+  "scopes": {
+    "all": "every agent session",
+    "opus_5_5": "sessions run on Opus 5.5 only"
+  },
+  "families": {
+    "git_stash": {
+      "label": "git stash (any form)",
+      "guards": [
+        "check-git-stash"
+      ]
+    },
+    "pytest": {
+      "label": "pytest",
+      "guards": [
+        "check-pytest-interpreter",
+        "check-pytest-live-credentials",
+        "check-bare-interpreter"
+      ]
+    },
+    "python_c": {
+      "label": "python -c",
+      "guards": [
+        "check-inline-python"
+      ]
+    },
+    "python_stdin": {
+      "label": "python from stdin",
+      "guards": [
+        "check-inline-python"
+      ]
+    },
+    "pkill_pgrep": {
+      "label": "pkill / pgrep",
+      "guards": [
+        "check-pgrep-pattern"
+      ]
+    },
+    "tmux": {
+      "label": "tmux",
+      "guards": [
+        "check-terminal-server-kill"
+      ]
+    },
+    "make": {
+      "label": "build tool (make)",
+      "guards": []
+    },
+    "npm": {
+      "label": "npm / npx / pnpm / yarn",
+      "guards": []
+    },
+    "curl": {
+      "label": "curl (partly guarded)",
+      "guards": []
+    },
+    "psql": {
+      "label": "psql",
+      "guards": []
+    },
+    "other": {
+      "label": "everything else",
+      "guards": []
+    },
+    "all": {
+      "label": "all commands",
+      "guards": []
+    }
+  },
+  "guards": {
+    "check-pytest-interpreter": {
+      "description": "A check that stops pytest from running outside the project's interpreter.",
+      "series": "family",
+      "families": [
+        "pytest"
+      ]
+    },
+    "check-pytest-live-credentials": {
+      "description": "A check that refuses to start a test run with live service credentials in its environment.",
+      "series": "family",
+      "families": [
+        "pytest"
+      ]
+    },
+    "check-bare-interpreter": {
+      "description": "A check that refuses a script run through a bare interpreter name where the project's own interpreter is needed.",
+      "series": "family",
+      "families": [
+        "pytest"
+      ]
+    },
+    "check-git-stash": {
+      "description": "A check on git stash that stops a stash from sweeping a working tree shared with other sessions.",
+      "series": "family",
+      "families": [
+        "git_stash"
+      ]
+    },
+    "check-inline-python": {
+      "description": "A check on inline Python (a -c string or a script from standard input) that refuses multi-line scripts containing comment lines.",
+      "series": "family",
+      "families": [
+        "python_c",
+        "python_stdin"
+      ]
+    },
+    "check-pgrep-pattern": {
+      "description": "A check that stops a pgrep or pkill pattern from matching the agent's own process.",
+      "series": "family",
+      "families": [
+        "pkill_pgrep"
+      ]
+    },
+    "check-terminal-server-kill": {
+      "description": "A check that stops a command from killing the shared terminal-multiplexer server.",
+      "series": "family",
+      "families": [
+        "tmux"
+      ]
+    },
+    "check-working-folder": {
+      "description": "A check, run after each command, that tells an agent session when its working folder has moved away from the project root.",
+      "series": "errors",
+      "families": []
+    }
+  },
+  "confirmation": {
+    "rule": "A step 'holds' when the upper end of the confirmation weeks' Wilson 95% interval is below the pooled before rate. A family with no step 'stays within range' when the confirmation rate lies inside the range of its weekly rates in the fixed window."
+  },
+  "models": {
+    "opus-4.5": "Opus 4.5",
+    "opus-4.6": "Opus 4.6",
+    "opus-4.7": "Opus 4.7",
+    "opus-4.8": "Opus 4.8",
+    "opus-5": "Opus 5",
+    "opus-5.5": "Opus 5.5",
+    "sonnet-all": "Sonnet (all)",
+    "haiku-4.5": "Haiku 4.5",
+    "haiku-5.5": "Haiku 5.5",
+    "fable-all": "Fable (all)"
+  }
+}
