@@ -1,5 +1,9 @@
 # agent-guard-field-data
 
+- **What it is for:** Looking at whether dated changes to the checks that run before a coding agent's commands were followed by changes in its failure rates, against dates with no change and command families no change touched. It cannot show cause.
+- **Who would use it:** People who build guards or hooks for coding agents and want to see how failure rates moved around a change, and what a before-and-after comparison cannot tell them.
+- **Headline result:** The pytest failure rate (commands the agent harness marked as errors, a guard's own blocks included, as a share of pytest commands) fell by more than half, from 15.1% in the three weeks before the interpreter check's change to 7.3% in the seven weeks after, but the fall cannot be credited to that check: it began before the change. Observational, one developer, one codebase.
+
 Weekly failure rates of one developer's coding-agent shell commands, per command family, before and after dated
 changes to the checks ("guards") that run before a command, set beside placebo cutovers, series no guard touched,
 and a confirmation window. The repository holds derived aggregates only (no command text, path or identifier) and the
